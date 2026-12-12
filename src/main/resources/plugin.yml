@@ -21,7 +21,8 @@ commands:
     permission-message: Недостаточно прав
   allow:
     usage: /<command> <permission>
-  comp:
+  comp: {}
+  item: {}
 
 permissions:
   guide.calculator:

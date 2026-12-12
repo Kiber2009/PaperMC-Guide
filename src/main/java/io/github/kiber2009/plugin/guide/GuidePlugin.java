@@ -1,9 +1,6 @@
 package io.github.kiber2009.plugin.guide;
 
-import io.github.kiber2009.plugin.guide.commands.AllowCommand;
-import io.github.kiber2009.plugin.guide.commands.CalcCommand;
-import io.github.kiber2009.plugin.guide.commands.CompCommand;
-import io.github.kiber2009.plugin.guide.commands.EchoCommand;
+import io.github.kiber2009.plugin.guide.commands.*;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabCompleter;
@@ -18,6 +15,7 @@ public final class GuidePlugin extends JavaPlugin {
         registerCommand("calculator", new CalcCommand());
         Objects.requireNonNull(getCommand("allow")).setExecutor(new AllowCommand(this));
         Objects.requireNonNull(getCommand("comp")).setExecutor(new CompCommand());
+        Objects.requireNonNull(getCommand("item")).setExecutor(new ItemCommand(this));
 
         registerCommand("echo", "Эхо", List.of("e", "ech"), new EchoCommand());
     }
